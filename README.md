@@ -1,78 +1,35 @@
-# React + TypeScript + Vite
+# LMS Smart Archive
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+강남대학교 e-campus의 강의 자료를 **과목 → 주차 → 파일** 구조로 모아 보는 Chrome 확장프로그램 프로토타입입니다.
 
-Currently, two official plugins are available:
+## 동작
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. 강의 페이지(`ecampus.kangnam.ac.kr/course/view.php`)를 열면 콘텐츠 스크립트가 과목명, 주차, 자료 링크를 읽습니다.
+2. 읽은 내용을 `chrome.storage.local`에 저장합니다.
+3. 확장프로그램 팝업에서 주차별 자료를 열고, 과목을 검색합니다.
 
-## React Compiler
+## 권한
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+| 권한 | 이유 |
+|---|---|
+| `storage` | 읽은 강의 목록을 브라우저에 저장 |
+| `ecampus.kangnam.ac.kr` | 강의 페이지에서만 동작 |
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## 현재 한계
 
-## Expanding the ESLint configuration
+- 마지막으로 방문한 **과목 하나만** 저장합니다.
+- 아직 방문한 강의가 없으면 **예시 데이터**를 보여 줍니다.
+- 파일을 내려받아 보관하지 않고, LMS 링크를 모아 보여 줍니다.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 실행
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run build
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Chrome의 `chrome://extensions`에서 개발자 모드를 켜고 "압축해제된 확장 프로그램을 로드합니다"로 `dist` 폴더를 선택합니다.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 기술
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+React · TypeScript · Vite · CRXJS · Manifest V3
